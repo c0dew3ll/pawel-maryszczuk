@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-labelledby="t">
+  <title id="t">Otacon</title>
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".34"/></pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1" fill="#4ff08a" opacity=".22"/></pattern>
+    <radialGradient id="vign" cx="50%" cy="42%" r="78%"><stop offset="52%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".82"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#1a6b41" stop-opacity=".7"/><stop offset="1" stop-color="#020805" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="240" height="300" fill="#020805"/>
+  <rect width="240" height="300" fill="url(#glow)"/>
+  <path d="M-10 300 L20 252 Q58 230 96 224 L104 202 L136 202 L144 224 Q182 230 220 252 L250 300 Z" fill="#0d3521"/>
+  <path d="M20 252 Q58 230 96 224 L106 238 Q66 246 34 276 Z" fill="#175837" opacity=".85"/>
+  <path d="M220 252 Q182 230 144 224 L134 238 Q174 246 206 276 Z" fill="#175837" opacity=".85"/>
+  <path d="M104 204 L122 248 L94 244 L82 224 Z" fill="#2a8f58"/>
+  <path d="M136 204 L118 248 L146 244 L158 224 Z" fill="#2a8f58"/>
+  <path d="M122 248 L118 292" stroke="#071d12" stroke-width="3"/>
+  <path d="M82 224 L96 214" stroke="#9affbe" stroke-width="2" opacity=".7"/>
+  <path d="M158 224 L144 214" stroke="#9affbe" stroke-width="2" opacity=".7"/>
+  <path d="M100 190 L140 190 L146 226 L94 226 Z" fill="#155634"/>
+  <path d="M78 98 Q62 74 82 58 L92 68 Q88 46 108 40 Q110 54 122 46 Q136 40 142 54 Q160 48 160 66 Q176 64 168 88 L160 104 Q154 76 138 70 Q120 82 102 72 Q90 80 86 104 Z" fill="#081f13"/>
+  <path d="M92 66 Q112 48 138 56" stroke="#2aa75d" stroke-width="2.2" fill="none" opacity=".65"/>
+  <path d="M90 92 Q90 68 120 64 Q150 68 150 92 L148 140 Q140 180 120 190 Q100 180 92 140 Z" fill="#2a8753"/>
+  <path d="M90 108 Q88 146 104 172 Q96 146 97 112 Z" fill="#165534"/>
+  <path d="M150 108 Q152 146 136 172 Q144 146 143 112 Z" fill="#165534"/>
+  <path d="M86 102 Q84 80 96 68 L100 86 Q94 92 92 106 Z" fill="#081f13"/>
+  <path d="M154 102 Q156 80 144 68 L140 86 Q146 92 148 106 Z" fill="#081f13"/>
+  <path d="M82 104 L80 124 Q86 130 90 120 L90 110 Z" fill="#226b44"/>
+  <path d="M158 104 L160 124 Q154 130 150 120 L150 110 Z" fill="#226b44"/>
+  <rect x="90" y="111" width="28" height="19" rx="3" fill="#03110a" stroke="#8dffb2" stroke-width="2.5"/>
+  <rect x="122" y="111" width="28" height="19" rx="3" fill="#03110a" stroke="#8dffb2" stroke-width="2.5"/>
+  <path d="M118 119 L122 119" stroke="#8dffb2" stroke-width="2.5"/>
+  <path d="M90 119 L82 114 M150 119 L158 114" stroke="#8dffb2" stroke-width="2"/>
+  <circle cx="105" cy="121" r="1.8" fill="#d6ffe4"/>
+  <circle cx="135" cy="121" r="1.8" fill="#d6ffe4"/>
+  <path d="M96 106 Q104 101 113 104" stroke="#081f13" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M144 106 Q136 101 127 104" stroke="#081f13" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M120 124 L118 144 L124 146" stroke="#0b2b1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M108 162 Q120 170 132 162" stroke="#081f13" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <path d="M114 168 Q120 171 126 168" stroke="#57c282" stroke-width="1.5" fill="none" opacity=".7"/>
+  <rect width="240" height="300" fill="url(#dots)" opacity=".5"/>
+  <rect width="240" height="300" fill="url(#vign)"/>
+  <rect width="240" height="300" fill="url(#scan)"/>
+</svg>

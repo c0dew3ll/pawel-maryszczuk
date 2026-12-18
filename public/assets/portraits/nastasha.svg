@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-labelledby="t">
+  <title id="t">Nastasha Romanenko</title>
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".34"/></pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1" fill="#4ff08a" opacity=".22"/></pattern>
+    <radialGradient id="vign" cx="50%" cy="42%" r="78%"><stop offset="52%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".82"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#1a6b41" stop-opacity=".7"/><stop offset="1" stop-color="#020805" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="240" height="300" fill="#020805"/>
+  <rect width="240" height="300" fill="url(#glow)"/>
+  <path d="M66 108 Q64 46 120 40 Q176 46 174 108 L180 216 Q162 236 146 218 L146 146 L94 146 L94 218 Q78 236 60 216 Z" fill="#081f13"/>
+  <path d="M80 86 Q100 54 136 50" stroke="#1f6b45" stroke-width="3" fill="none" opacity=".6"/>
+  <path d="M162 96 Q166 132 166 172" stroke="#1f6b45" stroke-width="2.4" fill="none" opacity=".5"/>
+  <path d="M-6 300 L20 250 Q58 230 96 224 L104 204 L136 204 L144 224 Q182 230 220 250 L246 300 Z" fill="#0c2e1c"/>
+  <path d="M20 250 Q58 230 96 224 L106 238 Q66 246 34 276 Z" fill="#155232" opacity=".85"/>
+  <path d="M220 250 Q182 230 144 224 L134 238 Q174 246 206 276 Z" fill="#155232" opacity=".85"/>
+  <path d="M104 204 L122 248 L94 244 L84 224 Z" fill="#1c6b43"/>
+  <path d="M136 204 L118 248 L146 244 L156 224 Z" fill="#1c6b43"/>
+  <path d="M122 248 L120 294" stroke="#071d12" stroke-width="3"/>
+  <path d="M98 190 L140 190 L146 226 L94 226 Z" fill="#155634"/>
+  <path d="M88 94 Q92 70 120 68 Q148 70 152 94 L148 136 Q140 172 120 182 Q100 172 92 136 Z" fill="#2c8c57"/>
+  <path d="M88 108 Q86 146 102 174 Q94 148 95 112 Z" fill="#165534"/>
+  <path d="M152 108 Q154 146 138 174 Q146 148 145 112 Z" fill="#165534"/>
+  <path d="M86 96 Q92 62 128 58 Q154 60 158 84 Q146 70 126 76 Q106 76 94 100 Z" fill="#081f13"/>
+  <path d="M84 104 L82 122 Q88 128 92 120 L92 110 Z" fill="#257a4d"/>
+  <path d="M156 104 L158 122 Q152 128 148 120 L148 110 Z" fill="#257a4d"/>
+  <path d="M96 114 Q106 108 116 112" stroke="#081f13" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M144 114 Q134 108 124 112" stroke="#081f13" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M96 121 Q104 116 112 121 Q104 125 96 121 Z" fill="#d6ffe4"/>
+  <path d="M144 121 Q136 116 128 121 Q136 125 144 121 Z" fill="#d6ffe4"/>
+  <circle cx="104" cy="121" r="2.2" fill="#061a10"/>
+  <circle cx="136" cy="121" r="2.2" fill="#061a10"/>
+  <path d="M120 121 L117 142 L123 144" stroke="#0b2b1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M108 160 Q120 157 132 160" stroke="#081f13" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M114 165 Q120 167 126 165" stroke="#1b5c3a" stroke-width="1.6" fill="none"/>
+  <circle cx="158" cy="122" r="8" fill="#0b2b1a" stroke="#4ff08a" stroke-width="2"/>
+  <path d="M162 126 Q176 136 174 156 Q171 170 150 176" stroke="#2aa75d" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="141" y="172" width="12" height="7" rx="3" fill="#4ff08a"/>
+  <rect width="240" height="300" fill="url(#dots)" opacity=".5"/>
+  <rect width="240" height="300" fill="url(#vign)"/>
+  <rect width="240" height="300" fill="url(#scan)"/>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-labelledby="t">
+  <title id="t">Psycho Mantis</title>
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".34"/></pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1" fill="#ff3d8b" opacity=".16"/></pattern>
+    <radialGradient id="vign" cx="50%" cy="42%" r="78%"><stop offset="50%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".86"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="64%"><stop offset="0" stop-color="#5a246f" stop-opacity=".55"/><stop offset="1" stop-color="#08020c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="240" height="300" fill="#08020c"/>
+  <rect width="240" height="300" fill="url(#glow)"/>
+  <path d="M-10 300 L14 250 Q48 224 92 218 L148 218 Q192 224 226 250 L250 300 Z" fill="#0c1d1d"/>
+  <path d="M14 250 Q48 224 92 218 L104 232 Q58 242 28 274 Z" fill="#16332e" opacity=".8"/>
+  <path d="M226 250 Q192 224 148 218 L136 232 Q182 242 212 274 Z" fill="#16332e" opacity=".8"/>
+  <path d="M92 178 Q64 196 64 240" stroke="#1e5d45" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M148 178 Q176 196 176 240" stroke="#1e5d45" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M100 190 L140 190 L148 224 L92 224 Z" fill="#12352c"/>
+  <path d="M76 112 Q74 60 120 46 Q166 60 164 112 L158 148 Q146 190 120 202 Q94 190 82 148 Z" fill="#7fae98"/>
+  <path d="M82 148 Q94 190 120 202 Q98 184 90 144 Z" fill="#3f6656"/>
+  <path d="M158 148 Q146 190 120 202 Q142 184 150 144 Z" fill="#36594b"/>
+  <path d="M96 92 Q120 82 144 92" stroke="#3f6656" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M76 102 Q120 90 164 102" stroke="#12352c" stroke-width="7" fill="none"/>
+  <path d="M76 102 Q120 90 164 102" stroke="#2aa75d" stroke-width="1.6" fill="none" opacity=".7"/>
+  <path d="M92 110 Q104 104 114 110" stroke="#1c3b31" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+  <path d="M148 110 Q136 104 126 110" stroke="#1c3b31" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+  <ellipse cx="103" cy="119" rx="9" ry="5.5" fill="#0a1a16"/>
+  <ellipse cx="137" cy="119" rx="9" ry="5.5" fill="#0a1a16"/>
+  <circle cx="103" cy="119" r="3" fill="#ff3d8b"/>
+  <circle cx="137" cy="119" r="3" fill="#ff3d8b"/>
+  <circle cx="104" cy="118" r="1" fill="#ffe6f2"/>
+  <circle cx="138" cy="118" r="1" fill="#ffe6f2"/>
+  <path d="M84 138 Q120 128 156 138 L150 190 Q136 216 120 218 Q104 216 90 190 Z" fill="#0e2b22"/>
+  <circle cx="76" cy="166" r="15" fill="#123a2c" stroke="#2aa75d" stroke-width="2.4"/>
+  <circle cx="76" cy="166" r="7" fill="#081812"/>
+  <circle cx="164" cy="166" r="15" fill="#123a2c" stroke="#2aa75d" stroke-width="2.4"/>
+  <circle cx="164" cy="166" r="7" fill="#081812"/>
+  <circle cx="120" cy="176" r="27" fill="#123a2c" stroke="#4ff08a" stroke-width="2.4"/>
+  <circle cx="120" cy="176" r="18" fill="#071812"/>
+  <circle cx="114" cy="171" r="2.2" fill="#2aa75d"/>
+  <circle cx="126" cy="171" r="2.2" fill="#2aa75d"/>
+  <circle cx="120" cy="182" r="2.2" fill="#2aa75d"/>
+  <path d="M96 154 Q120 146 144 154" stroke="#1e5d45" stroke-width="2.4" fill="none"/>
+  <path d="M78 146 Q64 172 68 196" stroke="#2aa75d" stroke-width="2.4" fill="none" opacity=".6"/>
+  <path d="M162 146 Q176 172 172 196" stroke="#2aa75d" stroke-width="2.4" fill="none" opacity=".6"/>
+  <rect width="240" height="300" fill="url(#dots)" opacity=".55"/>
+  <rect width="240" height="300" fill="url(#vign)"/>
+  <rect width="240" height="300" fill="url(#scan)"/>
+</svg>

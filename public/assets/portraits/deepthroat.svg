@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-labelledby="t">
+  <title id="t">Deepthroat</title>
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".34"/></pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1" fill="#4ff08a" opacity=".22"/></pattern>
+    <radialGradient id="vign" cx="50%" cy="42%" r="78%"><stop offset="52%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".85"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#1a6b41" stop-opacity=".7"/><stop offset="1" stop-color="#020805" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="240" height="300" fill="#020805"/>
+  <rect width="240" height="300" fill="url(#glow)"/>
+  <path d="M36 300 Q50 190 84 130 Q94 92 120 86 Q146 92 156 130 Q190 190 204 300 Z" fill="#071c12"/>
+  <path d="M84 130 Q94 92 120 86 Q146 92 156 130" stroke="#1c6b41" stroke-width="2.4" fill="none"/>
+  <path d="M56 250 Q68 190 90 158" stroke="#123f28" stroke-width="3" fill="none"/>
+  <path d="M184 250 Q172 190 150 158" stroke="#123f28" stroke-width="3" fill="none"/>
+  <path d="M36 300 Q50 190 84 130 L92 144 Q66 200 54 300 Z" fill="#0c2b1c"/>
+  <path d="M204 300 Q190 190 156 130 L148 144 Q174 200 186 300 Z" fill="#0c2b1c"/>
+  <path d="M86 128 Q96 100 120 98 Q144 100 154 128 L148 178 Q136 200 120 204 Q104 200 92 178 Z" fill="#0a2618"/>
+  <path d="M94 132 Q120 120 146 132 L142 148 Q120 138 98 148 Z" fill="#4ff08a"/>
+  <path d="M98 138 Q120 129 142 138" stroke="#dcffe8" stroke-width="2.4" fill="none"/>
+  <path d="M94 132 Q120 120 146 132" stroke="#0c2e1c" stroke-width="4" fill="none"/>
+  <path d="M102 166 L138 166 L132 190 L108 190 Z" fill="#123f28"/>
+  <path d="M110 166 L110 190 M120 166 L120 190 M130 166 L130 190" stroke="#061710" stroke-width="3"/>
+  <path d="M92 178 Q104 206 120 208 Q136 206 148 178" stroke="#1c6b41" stroke-width="2" fill="none" opacity=".7"/>
+  <path d="M88 142 L96 142 M144 142 L152 142" stroke="#2aa75d" stroke-width="3"/>
+  <path d="M104 204 Q88 222 86 246" stroke="#155634" stroke-width="4" fill="none"/>
+  <path d="M136 204 Q152 222 154 246" stroke="#155634" stroke-width="4" fill="none"/>
+  <path d="M104 214 Q114 234 120 246 Q126 234 136 214" stroke="#1c6b41" stroke-width="2" fill="none" opacity=".7"/>
+  <rect width="240" height="300" fill="url(#dots)" opacity=".5"/>
+  <rect width="240" height="300" fill="url(#vign)"/>
+  <rect width="240" height="300" fill="url(#scan)"/>
+</svg>

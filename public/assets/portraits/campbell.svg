@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-labelledby="t">
+  <title id="t">Colonel Roy Campbell</title>
+  <defs>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".34"/></pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1" fill="#4ff08a" opacity=".22"/></pattern>
+    <radialGradient id="vign" cx="50%" cy="42%" r="78%"><stop offset="52%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".82"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#1a6b41" stop-opacity=".7"/><stop offset="1" stop-color="#020805" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="240" height="300" fill="#020805"/>
+  <rect width="240" height="300" fill="url(#glow)"/>
+  <path d="M-10 300 L16 250 Q56 228 94 222 L102 198 L138 198 L146 222 Q184 228 224 250 L250 300 Z" fill="#0d3120"/>
+  <path d="M16 250 Q56 228 94 222 L104 236 Q60 244 28 274 Z" fill="#155232" opacity=".8"/>
+  <path d="M224 250 Q184 228 146 222 L136 236 Q180 244 212 274 Z" fill="#155232" opacity=".8"/>
+  <path d="M100 222 L120 250 L108 266 L86 238 Z" fill="#1c6b43"/>
+  <path d="M140 222 L120 250 L132 266 L154 238 Z" fill="#1c6b43"/>
+  <path d="M120 250 L120 292" stroke="#071d12" stroke-width="3"/>
+  <path d="M82 250 L90 245 L98 250 L90 255 Z" fill="#9affbe"/>
+  <path d="M82 262 L90 257 L98 262 L90 267 Z" fill="#4ff08a"/>
+  <path d="M98 188 L142 188 L147 224 L93 224 Z" fill="#155634"/>
+  <path d="M82 94 Q84 72 104 66 Q120 61 136 66 Q156 72 158 94 L156 138 Q151 176 120 196 Q89 176 84 138 Z" fill="#2c8c57"/>
+  <path d="M84 108 Q82 148 100 178 Q90 148 92 112 Z" fill="#165534"/>
+  <path d="M156 108 Q158 148 140 178 Q150 148 148 112 Z" fill="#165534"/>
+  <path d="M94 130 Q104 150 114 160" stroke="#165534" stroke-width="2.4" fill="none" opacity=".7"/>
+  <path d="M146 130 Q136 150 126 160" stroke="#165534" stroke-width="2.4" fill="none" opacity=".7"/>
+  <path d="M88 102 Q112 88 152 98 L153 112 Q116 100 86 116 Z" fill="#0b2b1a" opacity=".85"/>
+  <path d="M82 98 Q78 82 92 58 Q106 36 134 36 Q170 38 184 66 Q186 78 172 88 Q156 78 134 74 Q108 74 96 88 Q88 88 82 98 Z" fill="#0c2e1c"/>
+  <path d="M86 88 Q120 60 168 76 L170 88 Q126 72 88 100 Z" fill="#145232"/>
+  <path d="M94 60 Q120 42 152 46" stroke="#3fd67e" stroke-width="2.5" fill="none" opacity=".8"/>
+  <path d="M170 68 Q184 76 186 90 L176 82 Z" fill="#0c2e1c"/>
+  <circle cx="124" cy="58" r="9" fill="#155634" stroke="#9affbe" stroke-width="1.6"/>
+  <path d="M124 52 L126 56 L130 56 L127 59 L128 63 L124 60 L120 63 L121 59 L118 56 L122 56 Z" fill="#cbffdc"/>
+  <path d="M82 100 L80 124 Q86 130 91 120 L91 108 Z" fill="#226b44"/>
+  <path d="M158 100 L160 124 Q154 130 149 120 L149 108 Z" fill="#226b44"/>
+  <path d="M96 116 Q108 106 119 112" stroke="#0b2b1a" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M144 116 Q132 106 121 112" stroke="#0b2b1a" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M96 123 Q104 119 113 123 Q105 127 96 123 Z" fill="#cbffdc"/>
+  <path d="M144 123 Q136 119 127 123 Q135 127 144 123 Z" fill="#cbffdc"/>
+  <circle cx="105" cy="123" r="2.2" fill="#061a10"/>
+  <circle cx="135" cy="123" r="2.2" fill="#061a10"/>
+  <path d="M120 122 L115 144 L123 147" stroke="#0b2b1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M96 137 Q102 140 108 137" stroke="#165534" stroke-width="2" fill="none"/>
+  <path d="M132 137 Q138 140 144 137" stroke="#165534" stroke-width="2" fill="none"/>
+  <path d="M98 156 Q120 142 142 156 Q134 168 120 162 Q106 168 98 156 Z" fill="#0b2b1a"/>
+  <path d="M100 154 Q114 148 120 152 Q126 148 140 154" stroke="#3fd67e" stroke-width="1.6" fill="none" opacity=".7"/>
+  <path d="M108 172 Q120 176 132 172" stroke="#0b2b1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M104 104 Q112 96 122 100" stroke="#2aa75d" stroke-width="2" fill="none" opacity=".6"/>
+  <path d="M136 100 Q146 96 152 104" stroke="#2aa75d" stroke-width="2" fill="none" opacity=".6"/>
+  <rect width="240" height="300" fill="url(#dots)" opacity=".5"/>
+  <rect width="240" height="300" fill="url(#vign)"/>
+  <rect width="240" height="300" fill="url(#scan)"/>
+</svg>
