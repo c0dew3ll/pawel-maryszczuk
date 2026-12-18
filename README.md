@@ -5,7 +5,7 @@ Mały landing page cyberpunk / pager / MTG dla **pawel.maryszczuk.pl**.
 ## Stack
 
 - Statyczny HTML/CSS/JS — bez frameworka, bez zależności, bez trackerów i zewnętrznych fontów.
-- Hosting: Cloudflare Pages (integracja Git z repo GitHub, plan Free).
+- Hosting: Cloudflare Workers + Static Assets (projekt podpięty do repo przez Git / Workers Builds, plan Free).
 - DNS: Cloudflare.
 - Poczta: Cloudflare Email Routing — `pawel@maryszczuk.pl` → Gmail.
 
@@ -26,13 +26,13 @@ cd public && python -m http.server 8080
 # albo dowolny serwer statyczny wskazujący na katalog public/
 ```
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers / Static Assets)
 
 - Repozytorium: `c0dew3ll/pawel-maryszczuk`, branch produkcyjny `main`.
-- Framework preset: `None`.
-- Build command: puste (lub `exit 0`).
-- Build output directory: `public`.
+- Konfiguracja: `wrangler.jsonc` — `name: pawel-maryszczuk`, `assets.directory: ./public`.
+- Workers Builds: build command puste, deploy command `npx wrangler deploy`.
 - Custom domain: `pawel.maryszczuk.pl`.
+- Ręczny deploy (opcjonalnie): `npx wrangler deploy`.
 
 ## Poczta
 
