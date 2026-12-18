@@ -58,9 +58,9 @@ export class InteractionEngine {
     state.mantisCallMark = state.completedCalls || 0;
     state.mantisSeen = state.mantisSeen || {};
     state.mantisSeen[interaction.id] = (state.mantisSeen[interaction.id] || 0) + 1;
-    if (wasFirst && !state.unlocked.includes('deepthroat')) {
-      state.unlocked.push('deepthroat');
-      state.deepthroatNoticePending = true;
+    if (wasFirst && !state.unlocked.includes('informant')) {
+      state.unlocked.push('informant');
+      state.informantNoticePending = true;
     }
     ctx.actions.save();
     ctx.audio?.staticBurst?.(0.7, 0.09);

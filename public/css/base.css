@@ -16,7 +16,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-button { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; touch-action: manipulation; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
 ::selection { background: var(--green); color: var(--bg-0); }

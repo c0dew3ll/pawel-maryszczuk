@@ -44,3 +44,31 @@ export function prefersReducedMotion() {
 export function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
+
+export function scrambleText(node, finalText, { duration = 1000, reducedMotion = false } = {}) {
+  const target = String(finalText);
+  if (reducedMotion || duration <= 0) {
+    node.textContent = target;
+    return Promise.resolve();
+  }
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  return new Promise(resolve => {
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      if (t >= 1) {
+        node.textContent = target;
+        resolve();
+        return;
+      }
+      const locked = Math.floor(t * target.length);
+      let out = '';
+      for (let i = 0; i < target.length; i += 1) {
+        out += i < locked ? target[i] : alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      node.textContent = out;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}

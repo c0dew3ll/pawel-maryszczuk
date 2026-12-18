@@ -2,6 +2,7 @@ import { h, sleep } from './util.js';
 import { renderFrequency } from './frequency.js';
 import { createTypewriter } from './typewriter.js';
 import { getCharacter } from '../content/characters/index.js';
+import { HOME_QUOTE, ARCHIVE_INTRO, CONTACT_EMAIL, ARTICLE_GROUPS } from '../content/articles.js';
 
 const FREQ_IDLE = '---.--';
 
@@ -29,41 +30,78 @@ export class Codec {
     this.advanceTimer = null;
     this.channelButtons = new Map();
     this.lastSelectionNote = '';
+    this.archiveOpen = false;
+    this.hijacked = false;
+    this.advanceLockUntil = 0;
+    this._hijackTimer = 0;
     this._bindEvents();
   }
 
   _bindEvents() {
     this.refs.dialogueBox.addEventListener('click', (event) => {
       if (this.mode !== 'dialogue' || this.interrupted) return;
-      if (event.target.closest('button')) return;
+      if (event.target.closest('button') || event.target.closest('a')) return;
+      if (event.detail > 1) return;
       if (this.tw && !this.tw.done) {
+        event.preventDefault();
         this.tw.finish();
         return;
       }
       if (this.advance) this._advance();
     });
-    this.refs.advanceBtn.addEventListener('click', () => {
-      if (this.mode === 'dialogue' && !this.interrupted) this._advance();
+    this.refs.advanceBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (this.mode !== 'dialogue' || this.interrupted) return;
+      if (event.detail > 1) return;
+      this._advance();
     });
+    if (this.refs.archiveBtn) {
+      this.refs.archiveBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (this.isStandby()) this.openArchive();
+      });
+    }
+    if (this.refs.archivePanel) {
+      this.refs.archivePanel.addEventListener('click', (event) => {
+        const back = event.target.closest('[data-archive-back]');
+        if (back) {
+          event.preventDefault();
+          this.closeArchive();
+        }
+      });
+    }
     document.addEventListener('keydown', (event) => this._handleKey(event));
   }
 
   _handleKey(event) {
-    if (this.mode === 'off' || this.interrupted) return;
+    if (this.mode === 'off' || this.interrupted || this.hijacked) return;
     const tag = event.target && event.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) return;
+    if (this.archiveOpen) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        this.closeArchive();
+      }
+      return;
+    }
     if (this.mode === 'standby') {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
         this._moveSelection(event.key === 'ArrowDown' ? 1 : -1);
       } else if (event.key === 'Enter' || event.key === ' ') {
-        if (event.target && event.target.closest && event.target.closest('.channel')) return;
+        if (event.target && event.target.closest && event.target.closest('.channel, .archive-entry')) return;
         event.preventDefault();
         if (this.selectedId) this.startCall(this.selectedId);
       } else if (event.key === 'Home' || event.key === 'End') {
         event.preventDefault();
         const index = event.key === 'Home' ? 0 : this.channels.length - 1;
         if (this.channels[index]) this._selectChannel(this.channels[index].id, { focus: true });
+      } else if (event.key === 'a' || event.key === 'A') {
+        event.preventDefault();
+        this.openArchive();
       }
       return;
     }
@@ -109,7 +147,7 @@ export class Codec {
   }
 
   isStandby() {
-    return this.mode === 'standby' && !this.interrupted;
+    return this.mode === 'standby' && !this.interrupted && !this.hijacked && !this.archiveOpen;
   }
 
   _setHash(hash) {
@@ -175,7 +213,7 @@ export class Codec {
     this.channelButtons.clear();
     for (const character of this.channels) {
       const isSelected = character.id === this.selectedId;
-      const isNew = character.id === 'deepthroat' && !(this.ctx.state.visits.deepthroat);
+      const isNew = character.id === 'informant' && !(this.ctx.state.visits.informant);
       const button = h('button', {
         class: 'channel',
         type: 'button',
@@ -206,6 +244,7 @@ export class Codec {
   }
 
   _selectChannel(id, { focus = false } = {}) {
+    if (!this.isStandby()) return;
     if (!this.channels.some(character => character.id === id)) return;
     this.selectedId = id;
     this.ctx.state.lastChannel = id;
@@ -243,10 +282,10 @@ export class Codec {
 
   _consumeNote(note) {
     let text = note || '';
-    if (this.ctx.state.deepthroatNoticePending) {
-      const unlock = 'NOWA CZĘSTOTLIWOŚĆ // 140.48 DEEPTHROAT — KANAŁ ODBLOKOWANY.';
+    if (this.ctx.state.informantNoticePending) {
+      const unlock = 'NOWA CZĘSTOTLIWOŚĆ // 140.48 INFORMANT — KANAŁ ODBLOKOWANY.';
       text = text ? `${text} ${unlock}` : unlock;
-      this.ctx.state.deepthroatNoticePending = false;
+      this.ctx.state.informantNoticePending = false;
       this.ctx.actions.save();
     }
     return text;
@@ -255,6 +294,20 @@ export class Codec {
   showStandby({ note = '', focus = true } = {}) {
     this.token += 1;
     this._releasePending();
+    this.hijacked = false;
+    this.archiveOpen = false;
+    this.advanceLockUntil = 0;
+    clearTimeout(this._hijackTimer);
+    this.refs.screen.classList.remove('is-hijacked', 'is-hijack-enter', 'is-mirrored');
+    this.refs.freqDisplay.classList.remove('is-hijacked');
+    if (this.refs.hijackPanel) {
+      this.refs.hijackPanel.hidden = true;
+      this.refs.hijackPanel.textContent = '';
+    }
+    if (this.refs.archivePanel) {
+      this.refs.archivePanel.hidden = true;
+      this.refs.archivePanel.textContent = '';
+    }
     this.mode = 'standby';
     this.current = null;
     this.choices = [];
@@ -278,13 +331,145 @@ export class Codec {
     this.lastSelectionNote = resolvedNote;
     this.refs.channelNote.textContent = resolvedNote || 'Wybrany kanał gotowy. Naciśnij ENTER, aby nawiązać połączenie.';
     this.meter.setMode('idle');
-    this._setHints('↑ ↓ WYBÓR KANAŁU  ·  ENTER / DOTYK — POŁĄCZ');
+    this._setHints('↑ ↓ WYBÓR KANAŁU  ·  ENTER / DOTYK — POŁĄCZ  ·  A — ARTYKUŁY');
     this._setHash('#codec');
     if (focus) {
       const button = this.channelButtons.get(this.selectedId);
       if (button) button.focus({ preventScroll: true });
     }
     this.ctx.onStandby?.();
+  }
+
+  _buildArchive() {
+    const panel = this.refs.archivePanel;
+    panel.textContent = '';
+    const groupNodes = ARTICLE_GROUPS.map(group => {
+      const items = group.articles.map((article, index) => h('li', null,
+        h('a', {
+          class: 'archive__link',
+          href: article.url,
+          attrs: { target: '_blank', rel: 'noopener noreferrer' },
+        },
+          h('span', { class: 'archive__index', text: String(index + 1).padStart(2, '0') }),
+          h('span', { class: 'archive__link-title', text: article.title }),
+          h('span', { class: 'archive__source', text: `${article.source} ↗` }),
+        ),
+      ));
+      return h('section', { class: 'archive__group' },
+        h('h3', { class: 'archive__group-label', text: group.label }),
+        h('ul', { class: 'archive__list' }, ...items),
+      );
+    });
+    const root = h('div', { class: 'archive' },
+      h('div', { class: 'archive__head' },
+        h('h2', { class: 'archive__head-title', text: 'ARCHIWUM ARTYKUŁÓW' }),
+        h('span', { text: 'DOKUMENTY // MEDIUM' }),
+      ),
+      h('p', { class: 'archive__quote', text: HOME_QUOTE }),
+      h('p', { class: 'archive__intro', text: ARCHIVE_INTRO }),
+      h('div', { class: 'archive__groups' }, ...groupNodes),
+      h('div', { class: 'archive__footer' },
+        h('span', null, 'Kontakt: ', h('a', { class: 'archive__mail', href: `mailto:${CONTACT_EMAIL}` }, CONTACT_EMAIL)),
+        h('button', { class: 'archive__back', type: 'button', attrs: { 'data-archive-back': '' } }, 'WRÓĆ DO MENU [ESC]'),
+      ),
+    );
+    panel.appendChild(root);
+  }
+
+  openArchive() {
+    if (this.mode !== 'standby' || this.interrupted || this.hijacked || this.archiveOpen) return false;
+    this.archiveOpen = true;
+    this.refs.channelMenu.hidden = true;
+    this.refs.callPanel.hidden = true;
+    if (this.refs.hijackPanel) this.refs.hijackPanel.hidden = true;
+    this.refs.choices.hidden = true;
+    this.refs.advanceRow.hidden = true;
+    this._buildArchive();
+    this.refs.archivePanel.hidden = false;
+    this.refs.dialogueBox.scrollTop = 0;
+    this._setFrequency(FREQ_IDLE);
+    this._setLinkState('ARCHIVE');
+    this._setHints('ESC — POWRÓT DO MENU  ·  TAB / ENTER — OTWÓRZ ARTYKUŁ');
+    this._clearSpeaker();
+    this._setLive(false);
+    this.meter.setMode('idle');
+    if (this.refs.srStatus) this.refs.srStatus.textContent = 'Otwarto archiwum artykułów.';
+    this.ctx.onUserActivity?.();
+    const firstLink = this.refs.archivePanel.querySelector('.archive__link');
+    if (firstLink) firstLink.focus({ preventScroll: true });
+    return true;
+  }
+
+  closeArchive({ focus = true } = {}) {
+    if (!this.archiveOpen) return;
+    this.archiveOpen = false;
+    this.refs.archivePanel.hidden = true;
+    this.refs.archivePanel.textContent = '';
+    this.refs.channelMenu.hidden = false;
+    this._renderStandbyPreview();
+    this._setHints('↑ ↓ WYBÓR KANAŁU  ·  ENTER / DOTYK — POŁĄCZ  ·  A — ARTYKUŁY');
+    if (this.refs.srStatus) this.refs.srStatus.textContent = 'Powrót do menu kanałów.';
+    if (focus) {
+      const button = this.channelButtons.get(this.selectedId);
+      if (button) button.focus({ preventScroll: true });
+    }
+    this.ctx.onStandby?.();
+  }
+
+  beginHijack() {
+    if (this.mode !== 'standby' || this.hijacked) return false;
+    this.hijacked = true;
+    this.archiveOpen = false;
+    this.refs.channelMenu.hidden = true;
+    this.refs.callPanel.hidden = true;
+    if (this.refs.archivePanel) {
+      this.refs.archivePanel.hidden = true;
+      this.refs.archivePanel.textContent = '';
+    }
+    this.refs.choices.hidden = true;
+    this.refs.advanceRow.hidden = true;
+    if (this.refs.hijackPanel) {
+      this.refs.hijackPanel.hidden = false;
+      this.refs.hijackPanel.textContent = '';
+    }
+    const img = this.refs.portraitContact;
+    img.src = 'assets/portraits/mantis.svg';
+    img.alt = 'Portret: Psycho Mantis';
+    img.hidden = false;
+    img.classList.remove('is-visible');
+    this.refs.contactEmpty.hidden = true;
+    this.refs.captionContact.textContent = 'PSYCHO MANTIS';
+    this._clearSpeaker();
+    this._setSpeaker('contact');
+    this._setLive(true);
+    this._setFrequency('140.85');
+    this.refs.freqDisplay.classList.add('is-hijacked');
+    this._setLinkState('SIGNAL HIJACKED');
+    this.meter.setMode('corrupted');
+    this._setHints('ENTER / DOTYK — ZATWIERDŹ  ·  ESC — ZAMKNIJ');
+    this.refs.screen.classList.remove('is-hijack-enter', 'is-mirrored');
+    void this.refs.screen.offsetWidth;
+    this.refs.screen.classList.add('is-hijacked', 'is-hijack-enter');
+    clearTimeout(this._hijackTimer);
+    this._hijackTimer = setTimeout(() => this.refs.screen.classList.remove('is-hijack-enter'), 720);
+    this.refs.dialogueBox.scrollTop = 0;
+    if (this.refs.srStatus) this.refs.srStatus.textContent = 'Psycho Mantis przejął terminal CODEC.';
+    return true;
+  }
+
+  endHijack() {
+    if (!this.hijacked) return;
+    this.hijacked = false;
+    clearTimeout(this._hijackTimer);
+    this.refs.screen.classList.remove('is-hijacked', 'is-hijack-enter', 'is-mirrored');
+    this.refs.freqDisplay.classList.remove('is-hijacked');
+    if (this.refs.hijackPanel) {
+      this.refs.hijackPanel.hidden = true;
+      this.refs.hijackPanel.textContent = '';
+    }
+    this._clearSpeaker();
+    this._setLive(false);
+    this.meter.setMode('idle');
   }
 
   _releasePending() {
@@ -310,6 +495,7 @@ export class Codec {
     const character = getCharacter(characterId);
     if (!character || !this.ctx.state.unlocked.includes(characterId)) return false;
     const token = ++this.token;
+    this.advanceLockUntil = 0;
     this.mode = 'ringing';
     this.interrupted = false;
     this.current = character;
@@ -317,6 +503,14 @@ export class Codec {
     this.ctx.actions.save();
     this.ctx.onCallStart?.();
     this.refs.channelMenu.hidden = true;
+    if (this.refs.archivePanel) {
+      this.refs.archivePanel.hidden = true;
+      this.refs.archivePanel.textContent = '';
+    }
+    if (this.refs.hijackPanel) {
+      this.refs.hijackPanel.hidden = true;
+      this.refs.hijackPanel.textContent = '';
+    }
     this.refs.callPanel.hidden = false;
     this.refs.choices.hidden = true;
     this.refs.advanceRow.hidden = true;
@@ -389,6 +583,7 @@ export class Codec {
     this.refs.lineText.textContent = '';
     this.refs.choices.hidden = true;
     this.refs.advanceRow.hidden = true;
+    if (this.refs.advanceRow.contains(document.activeElement)) this.refs.advanceBtn.blur();
     this.meter.setMode('speaking');
     this.audio.textStart();
     this._setHints('ENTER / DOTYK — POMIŃ TEKST  ·  ESC — ROZŁĄCZ');
@@ -408,10 +603,14 @@ export class Codec {
       this.advance = () => resolve();
     });
     this.refs.advanceRow.hidden = true;
+    if (this.refs.advanceRow.contains(document.activeElement)) this.refs.advanceBtn.blur();
   }
 
   _advance() {
     if (!this.advance) return;
+    const now = performance.now();
+    if (now < this.advanceLockUntil) return;
+    this.advanceLockUntil = now + 140;
     const advance = this.advance;
     this.advance = null;
     advance();
@@ -427,7 +626,11 @@ export class Codec {
       const button = h('button', {
         class: 'choice',
         type: 'button',
-        onClick: () => this._selectChoice(index),
+        onClick: (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          this._selectChoice(index);
+        },
         onMouseenter: () => this._highlightChoice(index),
       },
         h('span', { class: 'choice__key', text: `[${index + 1}]` }),
@@ -523,6 +726,7 @@ export class Codec {
       this.meter.setMode('corrupted');
       return;
     }
+    if (this.hijacked) this.endHijack();
     if (this.mode === 'standby') {
       this.showStandby({ note: 'POŁĄCZENIE ZAKŁÓCONE // PSYCHO MANTIS' });
     }

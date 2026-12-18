@@ -117,66 +117,72 @@ class MantisSession {
 }
 
 export class MantisUI {
-  constructor({ layer, audio, reducedMotion = false }) {
-    this.layer = layer;
+  constructor({ ctx, panel, audio, reducedMotion = false }) {
+    this.ctx = ctx;
+    this.panel = panel;
     this.audio = audio;
     this.reducedMotion = Boolean(reducedMotion);
     this.session = null;
   }
 
   open({ title = 'PSYCHO MANTIS', kicker = 'PSYCHIC INTERFERENCE // SIGNAL HIJACKED', quote = '' } = {}) {
-    if (this.session) this.closeImmediate();
-    this.layer.hidden = false;
+    if (this.session) this.disposeSession();
+    this.ctx.codec?.beginHijack?.();
+    document.getElementById('app')?.classList.add('is-interrupted');
+
     const sensorBars = Array.from({ length: 9 }, (_, index) => h('i', {
       class: index % 3 === 0 ? 'is-on' : '',
     }));
-    const sensor = h('div', { class: 'mantis__sensor', attrs: { 'aria-hidden': 'true' } }, sensorBars);
-    const head = h('div', { class: 'mantis__head' },
-      h('span', { class: 'mantis__kicker', text: kicker }),
-      sensor,
+    const head = h('div', { class: 'hijack__head' },
+      h('div', { class: 'hijack__labels' },
+        h('span', { class: 'hijack__kicker', text: kicker }),
+        h('span', { class: 'hijack__title', text: title }),
+      ),
+      h('div', { class: 'hijack__sensor', attrs: { 'aria-hidden': 'true' } }, sensorBars),
     );
-    const quoteNode = h('p', { class: 'mantis__quote', text: quote });
-    const body = h('div', { class: 'mantis__body' });
-    const copy = h('div', { class: 'mantis__copy' },
-      h('h2', { class: 'mantis__title', text: title }),
-      quoteNode,
-      body,
-    );
-    const figure = h('div', { class: 'mantis__figure' },
-      h('img', { src: 'assets/portraits/mantis.svg', alt: 'Portret: Psycho Mantis', decoding: 'async' }),
-    );
-    const actions = h('div', { class: 'mantis__actions' });
-    const root = h('div', {
-      class: 'mantis is-entering',
-      attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-    }, head, copy, figure, actions);
-    this.layer.textContent = '';
-    this.layer.appendChild(root);
-    document.getElementById('app')?.classList.add('is-interrupted');
+    const quoteNode = h('p', { class: 'hijack__quote', text: quote });
+    const body = h('div', { class: 'hijack__body' });
+    const actions = h('div', { class: 'hijack__actions' });
+    const root = h('div', { class: 'hijack is-entering' }, head, quoteNode, body, actions);
+
+    this.panel.hidden = false;
+    this.panel.textContent = '';
+    this.panel.appendChild(root);
+    root.addEventListener('animationend', () => root.classList.remove('is-entering'), { once: true });
+
     if (this.audio) {
       this.audio.staticBurst(0.5, 0.09);
       this.audio.glitch();
     }
-    root.addEventListener('animationend', () => root.classList.remove('is-entering'), { once: true });
+
     const session = new MantisSession(this, { root, body, actions, quote: quoteNode, title });
     this.session = session;
     return session;
   }
 
-  closeImmediate() {
+  disposeSession() {
     if (this.session) this.session.dispose();
     this.session = null;
-    this.layer.hidden = true;
-    this.layer.textContent = '';
+  }
+
+  closeImmediate() {
+    this.disposeSession();
+    if (this.panel) {
+      this.panel.hidden = true;
+      this.panel.textContent = '';
+    }
     document.getElementById('app')?.classList.remove('is-interrupted');
+    this.ctx.codec?.endHijack?.();
   }
 
   async close() {
-    if (this.session) this.session.dispose();
-    this.session = null;
-    if (!this.reducedMotion) await new Promise(resolve => setTimeout(resolve, 140));
-    this.layer.hidden = true;
-    this.layer.textContent = '';
+    this.disposeSession();
+    if (!this.reducedMotion) await new Promise(resolve => setTimeout(resolve, 120));
+    if (this.panel) {
+      this.panel.hidden = true;
+      this.panel.textContent = '';
+    }
     document.getElementById('app')?.classList.remove('is-interrupted');
+    this.ctx.codec?.endHijack?.();
   }
 }

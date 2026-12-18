@@ -21,14 +21,16 @@ export default {
     m.add(h('p', { class: 'mantis__line' }, 'Czujesz, jak ekran się odwraca? To nie twoja wina. To moja.'));
 
     const codec = document.getElementById('codec-screen');
-    let mirrorTimer = 0;
+    let mirrorOn = 0;
+    let mirrorOff = 0;
     if (codec && !ctx.reducedMotion) {
-      codec.classList.add('is-mirrored');
-      mirrorTimer = setTimeout(() => codec.classList.remove('is-mirrored'), 1600);
+      mirrorOn = setTimeout(() => codec.classList.add('is-mirrored'), 650);
+      mirrorOff = setTimeout(() => codec.classList.remove('is-mirrored'), 650 + 1600);
     }
 
-    await m.waitForDismiss({ autoMs: 3800, label: 'ODEPRZYJ [ENTER]' });
-    if (mirrorTimer) clearTimeout(mirrorTimer);
+    await m.waitForDismiss({ autoMs: 4300, label: 'ODEPRZYJ [ENTER]' });
+    if (mirrorOn) clearTimeout(mirrorOn);
+    if (mirrorOff) clearTimeout(mirrorOff);
     if (codec) codec.classList.remove('is-mirrored');
     await m.close();
   },

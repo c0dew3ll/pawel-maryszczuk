@@ -1,14 +1,14 @@
-export const deepthroat = {
-  id: 'deepthroat',
+export const informant = {
+  id: 'informant',
   frequency: '140.48',
-  menuName: 'DEEPTHROAT',
-  shortName: 'DEEPTHROAT',
-  fullName: 'DEEPTHROAT',
-  role: 'NIEZNANY KONTAKT // 140.48',
-  portrait: 'assets/portraits/deepthroat.svg',
-  portraitAlt: 'Portret: Deepthroat',
+  menuName: 'INFORMANT',
+  shortName: 'INFORMANT',
+  fullName: 'INFORMANT',
+  role: 'NIEZNANY INFORMATOR // 140.48',
+  portrait: 'assets/portraits/informant.svg',
+  portraitAlt: 'Portret: Informant',
   start(ctx) {
-    return (ctx.state.visits.deepthroat || 0) > 0 ? 'repeat' : 'intro';
+    return (ctx.state.visits.informant || 0) > 0 ? 'repeat' : 'intro';
   },
   nodes: {
     intro: {
@@ -17,7 +17,7 @@ export const deepthroat = {
         { who: 'snake', text: 'Ktoś tu jest?' },
         { who: 'contact', text: 'Jestem tylko głosem w zakłóceniach. Mantis widzi cię, Snake. Bardzo chce zobaczyć twój klucz.' },
         { who: 'snake', text: 'Kim jesteś?' },
-        { who: 'contact', text: 'Kiedyś nazywali mnie Deepthroat. Dziś jestem kodem z drugiej strony ekranu.' },
+        { who: 'contact', text: 'Kiedyś mieli dla mnie inne imię. Dziś jestem kodem z drugiej strony ekranu.' },
         { who: 'contact', text: 'Zapamiętaj: nowy klucz generuj wtedy, gdy zobaczysz stary. I nie ufaj schowkowi.' },
       ],
       choices: [
@@ -32,7 +32,7 @@ export const deepthroat = {
     },
     repeat: {
       lines: [
-        { who: 'contact', text: 'Deepthroat. To ja. Mantis nie śpi. Ty też nie.' },
+        { who: 'contact', text: 'Informant. To ja. Mantis nie śpi. Ty też nie.' },
       ],
     },
   },

@@ -21,15 +21,15 @@ const app = $('app');
 const gateScreen = $('gate-screen');
 const bootScreen = $('boot-screen');
 const codecScreen = $('codec-screen');
-const mantisLayer = $('mantis-layer');
 const hudFreq = $('hud-freq');
 const audioToggle = $('audio-toggle');
 const gateButton = $('initiate-btn');
+const gateArchive = $('gate-archive');
 const bootLog = $('boot-log');
-const bootControls = $('boot-controls');
 const bootStatus = $('boot-status');
 const bootSkip = $('boot-skip');
 const srStatus = $('sr-status');
+const hijackPanel = $('hijack-panel');
 
 const meter = new SignalMeter($('level-meter'), { bars: 11, reducedMotion });
 
@@ -63,7 +63,7 @@ const ctx = {
     unlockContact(characterId) {
       if (!state.unlocked.includes(characterId)) {
         state.unlocked.push(characterId);
-        state.deepthroatNoticePending = true;
+        state.informantNoticePending = true;
         save();
       }
     },
@@ -98,7 +98,7 @@ const ctx = {
   },
 };
 
-const mantis = new MantisUI({ layer: mantisLayer, audio, reducedMotion });
+const mantis = new MantisUI({ ctx, panel: hijackPanel, audio, reducedMotion });
 ctx.mantis = mantis;
 
 const codec = new Codec({
@@ -120,12 +120,15 @@ const codec = new Codec({
     channelMenu: $('channel-menu'),
     channelList: $('channel-list'),
     channelNote: $('channel-note'),
+    archiveBtn: $('archive-btn'),
+    archivePanel: $('archive-panel'),
     callPanel: $('call-panel'),
     speakerTag: $('speaker-tag'),
     lineText: $('line-text'),
     advanceRow: $('advance-row'),
     advanceBtn: $('advance-btn'),
     choices: $('choices'),
+    hijackPanel,
     hints: $('codec-hints'),
     hudFreq,
     srStatus,
@@ -153,7 +156,6 @@ const boot = new BootSequence({
   elements: {
     screen: bootScreen,
     log: bootLog,
-    controls: bootControls,
     status: bootStatus,
     skip: bootSkip,
   },
@@ -188,6 +190,20 @@ function beginBoot() {
   boot.start();
 }
 
+function beginArchivePreview() {
+  if (bootStarted) return;
+  bootStarted = true;
+  audio.unlock();
+  gateScreen.classList.add('hidden');
+  bootScreen.classList.add('hidden');
+  app.dataset.phase = 'codec';
+  codecScreen.classList.remove('hidden');
+  codecScreen.classList.add('is-entering');
+  setTimeout(() => codecScreen.classList.remove('is-entering'), 500);
+  codec.showStandby({ focus: false, note: 'ARCHIWUM ARTYKUŁÓW // TRYB PODGLĄDU' });
+  codec.openArchive();
+}
+
 function enterCodec(skipped) {
   app.dataset.phase = 'codec';
   gateScreen.classList.add('hidden');
@@ -207,12 +223,16 @@ function enterCodec(skipped) {
 }
 
 gateButton.addEventListener('click', beginBoot);
+gateArchive?.addEventListener('click', beginArchivePreview);
 
 document.addEventListener('keydown', (event) => {
   if (app.dataset.phase === 'gate' && !bootStarted) {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       beginBoot();
+    } else if (event.key === 'a' || event.key === 'A') {
+      event.preventDefault();
+      beginArchivePreview();
     }
   }
 });
@@ -242,6 +262,9 @@ window.__CODEC__ = {
       : interactionOrId;
     if (interaction) return engine.trigger(interaction, 'debug');
     return engine.maybeTrigger('debug', { force: true });
+  },
+  openArchive() {
+    return codec.openArchive();
   },
   skipBoot() {
     if (app.dataset.phase === 'gate') beginBoot();

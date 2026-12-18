@@ -1,4 +1,4 @@
-import { h } from '../../core/util.js';
+import { h, scrambleText } from '../../core/util.js';
 
 export default {
   id: 'mantis-key-rotate',
@@ -10,17 +10,16 @@ export default {
   async run(ctx) {
     const oldKey = ctx.actions.ensureKey();
     const m = ctx.mantis.open({
-      quote: 'Widzisz ten klucz? Znam go na pamięć. Musisz wygenerować nowy.',
+      quote: 'Widzisz ten klucz? Znam go na pamięć. Właśnie przestał należeć do ciebie.',
     });
-    m.add(h('p', { class: 'mantis__line' }, 'TWÓJ STARY KLUCZ:'));
-    const oldBox = h('code', { class: 'mantis__key mantis__key--old' }, oldKey);
-    m.add(oldBox);
-    const command = 'openssl rand -base64 24 | tee ~/.codec.key | xclip -selection clipboard';
-    m.add(h('pre', { class: 'mantis__terminal' }, `mantis@140.85:~$ ${command}`));
+    const oldLabel = m.add(h('p', { class: 'mantis__line' }, 'STARY KLUCZ // SKOMPROMITOWANY:'));
+    const oldBox = m.add(h('code', { class: 'mantis__key mantis__key--old' }, oldKey));
+    const oldTerminal = m.add(h('pre', { class: 'mantis__terminal' },
+      'mantis@140.85:~$ psikey --overwrite ~/.codec.key\n// klucz przepisany z pamięci operatora; schowek nietknięty'));
 
     const result = await m.waitForActivate({
-      label: 'WYKONAJ [ENTER]',
-      hint: 'Mantis nie odpuści, dopóki nie wygenerujesz nowego klucza.',
+      label: 'WYGENERUJ NOWY KLUCZ [ENTER]',
+      hint: 'Mantis nadpisze klucz tylko w pamięci sesji. Schowek zostaje nietknięty.',
     });
 
     if (result !== 'active') {
@@ -30,16 +29,20 @@ export default {
       return;
     }
 
+    oldLabel.hidden = true;
+    oldBox.hidden = true;
+    oldTerminal.hidden = true;
     const newKey = ctx.actions.generateKey();
-    const copied = await ctx.copy(newKey);
-    m.add(h('p', { class: 'mantis__line' }, 'NOWY KLUCZ:'));
-    m.add(h('code', { class: 'mantis__key is-new' }, newKey));
-    m.add(h('p', { class: 'mantis__status' + (copied ? '' : ' is-pending') },
-      copied ? '✓ NOWY KLUCZ W SCHOWKU' : 'Schowek zablokowany — skopiuj nowy klucz ręcznie.'));
-    m.setQuote('Hmph... lepszy. Do zobaczenia w twoich snach.');
+    ctx.actions.setFlag?.('keyRewrittenByMantis', true);
+    m.add(h('p', { class: 'mantis__line' }, 'NOWY KLUCZ // TYLKO W PAMIĘCI SESJI:'));
+    const keyBox = h('code', { class: 'mantis__key is-new' });
+    m.add(keyBox);
+    await scrambleText(keyBox, newKey, { duration: 1150, reducedMotion: ctx.reducedMotion });
+    m.add(h('p', { class: 'mantis__status' }, '✓ KLUCZ ZMIENIONY — SCHOWEK NIETKNIĘTY'));
+    m.setQuote('Hmph... lepszy. Schowek zostawiam twój. Na razie.');
     ctx.audio.keygen?.();
 
-    await m.waitForDismiss({ autoMs: 3400, label: 'WRACAM DO CODEC [ENTER]' });
+    await m.waitForDismiss({ autoMs: 4200, label: 'WRACAM DO CODEC [ENTER]' });
     await m.close();
   },
 };
